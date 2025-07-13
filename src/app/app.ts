@@ -1,27 +1,39 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { HttpClient } from '@angular/common/http';
-import { Test } from './models/Test'
+import { RouterModule } from '@angular/router';
+import {FormsModule} from '@angular/forms';
+import {CommonModule} from '@angular/common';
 
-const BASE_URL = `http://127.0.0.1:8000/`;
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { SocketService } from './socket.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [FormsModule, CommonModule, RouterModule],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
-export class App {
-  public hola!: Test;
+export class App implements OnInit,  OnDestroy  {
 
-  constructor(private http: HttpClient) { }
+  message: string = '';
+  messages: { text: string; user: string }[] = [];
+  sub!: Subscription;
+
+  constructor(private socketService: SocketService) { }
 
   ngOnInit() {
-    this.http.get<Test>(`${BASE_URL}`)
-    .subscribe({
-      next: t =>this.hola = t,
-      error: e => { this.hola = { message: 'Error fetching data' } }
+    this.socketService.connect();
+    this.sub = this.socketService.onMessage().subscribe(msg => {
+      this.messages.push(msg);
     });
+  }
 
+  send() {
+    this.socketService.sendMessage({ text: this.message, user: 'Max' });
+    this.message = '';
+  }
+
+  ngOnDestroy() {
+    this.sub.unsubscribe();
+    this.socketService.disconnect();
   }
 }
