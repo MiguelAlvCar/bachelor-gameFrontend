@@ -1,0 +1,22 @@
+.hex {
+  width: 75px;
+  height: 56px;
+  background-color: transparent;
+  position: relative;
+  margin: 1px;
+}
+
+.hex-inner {
+  width: 100%;
+  padding-bottom: 100%;
+  position: relative;
+  background-color: green;
+  clip-path: polygon(
+    50% 0%,
+    0% 25%,
+    0% 75%,
+    50% 100%,
+    100% 75%,
+    100% 25%,
+  );
+}

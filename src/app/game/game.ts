@@ -1,14 +1,15 @@
 import { Component } from '@angular/core';
 import { MapService } from 'services/map.service'
 import { Map } from 'models/map/Map'
-import { BehaviorSubject, fromEvent, Observable } from 'rxjs';
+import { Observable } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
 import { filter, map, mergeMap } from 'rxjs/operators';
 import {CommonModule} from '@angular/common';
+import { Field } from "./field/field";
 
 @Component({
   selector: 'app-game',
-  imports: [CommonModule],
+  imports: [CommonModule, Field],
   templateUrl: './game.html',
   styleUrl: './game.scss'
 })

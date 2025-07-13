@@ -1,9 +1,7 @@
 <div class="hex-grid">
   <div class="hex-row" [class.offset]="rowIndex % 2 !== 0"
     *ngFor="let row of (map$ | async)?.fields; let rowIndex = index">
-    <div class="hex" *ngFor="let cell of row">
-        <div class="hex-inner">
-        </div>
-      </div>
+    <app-field *ngFor="let cell of row">
+    </app-field>
   </div>
 </div>
