@@ -5,7 +5,7 @@ import { Map } from 'models/map/Map'
 import { HttpClient } from '@angular/common/http';
 import {BASE_URL} from 'services/base_url';
 import { tap, map, catchError } from 'rxjs/operators';
-import { Id } from 'models/share/Idenfifiable'
+import { Id } from 'models/share/idenfifiable'
 import { MapStore } from 'store/stores';
 
 @Injectable({

@@ -1,6 +1,6 @@
 import { BehaviorSubject } from 'rxjs';
 import { Action } from 'store/action';
-import { Identifiable } from 'models/share/Idenfifiable';
+import { Identifiable } from 'models/share/idenfifiable';
 
 export const LOAD = 'LOAD';
 export const ADD = 'ADD';
