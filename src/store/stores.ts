@@ -1,4 +1,4 @@
-import { Map } from 'models/map/Map'
+import { Map } from 'models/map/map'
 import { Store } from 'store/generic-store'
 import { Injectable } from '@angular/core';
 

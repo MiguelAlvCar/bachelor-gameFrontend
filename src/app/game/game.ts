@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { MapService } from 'services/map.service'
-import { Map } from 'models/map/Map'
+import { Map } from 'models/map/map'
 import { Observable } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
 import { filter, map, mergeMap } from 'rxjs/operators';

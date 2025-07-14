@@ -2,7 +2,7 @@ import { Component, ViewChild } from '@angular/core';
 import {NgForm} from '@angular/forms';
 import {FormsModule} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
-import { ConfigurationDto } from 'models/configuration/ConfigurationDto';
+import { ConfigurationDto } from 'models/configuration/configuration_dto';
 import { MapService } from 'services/map.service'
 
 

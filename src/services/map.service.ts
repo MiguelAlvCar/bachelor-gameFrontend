@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { ActionType, ADD, EDIT, LOAD, REMOVE } from 'store/action';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { Map } from 'models/map/Map'
+import { Map } from 'models/map/map'
 import { HttpClient } from '@angular/common/http';
 import {BASE_URL} from 'services/base_url';
 import { tap, map, catchError } from 'rxjs/operators';
