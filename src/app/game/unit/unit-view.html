@@ -1,0 +1,9 @@
+<div class="unit" [ngClass]="{'blue-unit' : !unit.isRed, 'red-unit' : unit.isRed}" >
+  <div class="unit-text">I</div>
+  <div class="life-bar">
+    <div
+      class="life-bar-fill"
+      [ngStyle]="{ height: unit.life * 100 + '%' }"
+    ></div>
+  </div>
+</div>

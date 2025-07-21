@@ -2,8 +2,8 @@ import { Component, ViewChild } from '@angular/core';
 import {NgForm} from '@angular/forms';
 import {FormsModule} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
-import { ConfigurationDto } from 'models/configuration/configuration_dto';
-import { MapService } from 'services/map.service'
+import { ConfigurationDto } from 'dtos/configuration/configuration_dto';
+import { GameService } from 'services/game.service'
 
 
 @Component({
@@ -17,7 +17,7 @@ export class Configuration {
 
   configuration: ConfigurationDto = { }
 
-  constructor(private router: Router, private route: ActivatedRoute, private mapService: MapService) { }
+  constructor(private router: Router, private route: ActivatedRoute, private mapService: GameService) { }
 
   createGame(value: ConfigurationDto) {
 

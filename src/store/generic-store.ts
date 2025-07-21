@@ -1,5 +1,5 @@
 import { BehaviorSubject } from 'rxjs';
-import { Action } from 'store/action';
+import { Action, ListDataAction as DataListAction, SingleDataAction } from 'store/action';
 import { Identifiable } from 'models/share/idenfifiable';
 
 export const LOAD = 'LOAD';
@@ -12,16 +12,19 @@ export class Store<T extends Identifiable> {
   items$ = new BehaviorSubject<T[]>([]);
 
   dispatch(action: Action) {
-    this.items_ = this._reduce(this.items_, action);
+    if (action.type == LOAD){
+      this.items_ = this._load(this.items_, action as DataListAction) as T[];
+    }
+    else{
+      this.items_ = this._reduce(this.items_, action as SingleDataAction) as T[];
+    }
     this.items$.next(this.items_);
   }
 
-  _reduce(items: T[], action: Action) {
+  _reduce(items: T[], action: SingleDataAction) {
     switch (action.type) {
-      case LOAD:
-        return [...action.data];
       case ADD:
-        return [...items, action.data];
+        return [...items.filter(item => item.id != action.data.id), action.data];
       case EDIT:
         return items.map(item => {
           const editedTask = action.data;
@@ -35,5 +38,9 @@ export class Store<T extends Identifiable> {
       default:
         return items;
     }
+  }
+
+  _load(items: T[], action: DataListAction) {
+    return [...action.data];
   }
 }

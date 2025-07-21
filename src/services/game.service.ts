@@ -1,30 +1,30 @@
 import { Injectable } from '@angular/core';
 import { ActionType, ADD, EDIT, LOAD, REMOVE } from 'store/action';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { Map } from 'models/map/map'
+import { GameDto } from 'dtos/game/game-dto';
 import { HttpClient } from '@angular/common/http';
 import {BASE_URL} from 'services/base_url';
 import { tap, map, catchError } from 'rxjs/operators';
-import { Id } from 'models/share/idenfifiable'
-import { MapStore } from 'store/stores';
+import { Id } from 'models/share/idenfifiable';
+import { MapStore as GameStore } from 'store/stores';
 
 @Injectable({
   providedIn: 'root'
 })
-export class MapService {
+export class GameService {
 
-  maps$: BehaviorSubject<Map[]>;
+  game$: BehaviorSubject<GameDto[]>;
 
-  constructor(private http: HttpClient, private mapStore: MapStore) {
-    this.maps$  = mapStore.items$;
+  constructor(private http: HttpClient, private gameStore: GameStore) {
+    this.game$  = gameStore.items$;
   }
 
   createGame(): Observable<Id> {
-    return this.http.get<Map>(`${BASE_URL}game`)
+    return this.http.get<GameDto>(`${BASE_URL}game`)
       .pipe(
-        tap(newMap => {
-          const action = { type: ADD as ActionType, data: newMap };
-          this.mapStore.dispatch(action);
+        tap(newGame => {
+          const action = { type: ADD as ActionType, data: newGame };
+          this.gameStore.dispatch(action);
         }),
         map(newMap => newMap.id!),
         catchError(err => {
