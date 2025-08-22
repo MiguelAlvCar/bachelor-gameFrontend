@@ -9,7 +9,7 @@ export class Map {
       let row: Field[] = [];
       for (let colNumber = 0; colNumber < mapDto.fields[rowNumber].length; colNumber++) {
         const fieldDto = mapDto.fields[rowNumber][colNumber];
-        row.push(new Field(fieldDto));
+        row.push(new Field(fieldDto, [rowNumber, colNumber]));
       }
       this.fields.push(row);
     }

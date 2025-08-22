@@ -1,35 +1,181 @@
 import { Injectable } from '@angular/core';
-import { ActionType, ADD, EDIT, LOAD, REMOVE } from 'store/action';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { Observable, Subscription } from 'rxjs';
 import { GameDto } from 'dtos/game/game-dto';
 import { HttpClient } from '@angular/common/http';
-import {BASE_URL} from 'services/base_url';
 import { tap, map, catchError } from 'rxjs/operators';
+
+import {BASE_URL} from 'services/base_url';
 import { Id } from 'models/share/idenfifiable';
-import { MapStore as GameStore } from 'store/stores';
+import { RedUnitStore, BlueUnitStore } from 'store/stores';
+import { Game } from 'models/game/game';
+import { Unit } from 'models/game/unit';
+import { Position } from 'models/share/position';
+import { Field } from 'models/game/field';
+import { SocketIoService } from 'api/socket-io-client';
+import { UnitsEditedEvent } from 'dtos/events/units-edited-event';
+import { MoveComand } from 'dtos/message/move-command';
+import { TurnChangedEvent } from 'dtos/events/turn-change-event';
+import { UnitDto } from 'dtos/game/unit/unit-dto';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class GameService {
+  _blueUnitPositions = new Map<Id, Position>();
+  _redUnitPositions = new Map<Id, Position>();
+  private _selectableFields: Field[] = [];
+  private unitSubscrition!: Subscription;
 
-  game$: BehaviorSubject<GameDto[]>;
+  gameId?: Id;
+  game = new Game();
+  selectedUnit?: Unit;
+  isRedTurn: boolean = false;
+  isRedPlayer?: boolean;
 
-  constructor(private http: HttpClient, private gameStore: GameStore) {
-    this.game$  = gameStore.items$;
+  constructor(private http: HttpClient,
+    private redUnitStore: RedUnitStore,
+    private blueUnitStore: BlueUnitStore,
+    private socketService: SocketIoService
+  ) {
+    blueUnitStore.editUpdates$.subscribe(units =>{
+      this.updateUnits(units, this._blueUnitPositions, false);
+    });
+    redUnitStore.editUpdates$.subscribe(units =>{
+      this.updateUnits(units, this._redUnitPositions, true);
+    });
+  }
+
+  private updateUnits(units: UnitDto[], unitPositions: Map<Id, Position>, isRed: boolean) {
+    for (const unit of units) {
+      const oldPosition = unitPositions.get(unit.id!)!;
+      const oldUnit = this.game.map!.fields[oldPosition[0]][oldPosition[1]].unit!;
+      const newUnit = new Unit(unit, isRed);
+      if (oldUnit.isSelected && this.selectedUnit == oldUnit) {
+        newUnit.isSelected = oldUnit.isSelected;
+        this.selectedUnit = newUnit;
+      }
+      this.game.map!.fields[oldPosition[0]][oldPosition[1]].unit = undefined;
+      this.game.map!.fields[unit.position[0]][unit.position[1]].unit = newUnit;
+      unitPositions.set(unit.id!, unit.position);
+    }
   }
 
   createGame(): Observable<Id> {
     return this.http.get<GameDto>(`${BASE_URL}game`)
       .pipe(
-        tap(newGame => {
-          const action = { type: ADD as ActionType, data: newGame };
-          this.gameStore.dispatch(action);
-        }),
-        map(newMap => newMap.id!),
+        tap(newGame => this.initializeGame(newGame)),
+        map(newGame => newGame.map.id!),
         catchError(err => {
           throw err;
         })
-    );
+      );
+  }
+
+  getGame(id: number): void{
+    this.http.get<GameDto>(`${BASE_URL}game/${id}`)
+      .pipe(
+        tap(game => this.initializeGame(game)),
+        catchError(err => {
+          throw err;
+        })
+      )
+      .subscribe();
+  }
+
+  private unselect(){
+    while (this._selectableFields.length > 0){
+      const field = this._selectableFields.pop();
+      field!.isSelectable = false;
+    }
+    if (this.selectedUnit){
+      this.selectedUnit.isSelected = false;
+      this.selectedUnit = undefined;
+    }
+  }
+
+  selectUnit(unit: Unit) {
+    if (this.selectedUnit == unit){
+      this.unselect();
+      return;
+    }
+    this.unselect();
+    this.selectedUnit = unit;
+    this.selectedUnit.isSelected = true;
+    this.showSelectableFields();
+  }
+
+  private showSelectableFields() {
+    if (this.isRedTurn == this.isRedPlayer! && this.selectedUnit?.isRed == this.isRedTurn) {
+      let position: Position;
+      if (!this.isRedTurn) {
+        position = this._blueUnitPositions.get(this.selectedUnit.id)!;
+      }
+      else {
+        position = this._redUnitPositions.get(this.selectedUnit.id)!;
+      }
+      this.http.get<Position[]>(`${BASE_URL}game/${this.gameId}/possible-fields`, {
+        params: { x: position[0], y: position[1] }
+      })
+        .pipe(
+          tap(positions => {
+            for (const [x, y] of positions) {
+              const field = this.game.map!.fields[x][y];
+              this._selectableFields.push(field);
+              field.isSelectable = true;
+            }
+          }),
+          catchError(err => {
+            throw err;
+          })
+        )
+        .subscribe();
+    }
+  }
+
+  move(position: Position){
+    if (this.selectedUnit){
+      this.socketService.sendMessage<MoveComand>("move_command", {unit_index: this.selectedUnit.id , position: position});
+    }
+  }
+
+  private initializeGame(game: GameDto) {
+    this.game.mapGame(game);
+
+    game.blue_units.map(u => this._blueUnitPositions.set(u.id!,[u.position[0], u.position[1]]));
+    game.red_units.map(u => this._redUnitPositions.set(u.id!,[u.position[0], u.position[1]]));
+
+    this.blueUnitStore.load(game.blue_units);
+    this.redUnitStore.load(game.red_units);
+
+    this.isRedPlayer = game.is_red_player;
+    this.isRedTurn = game.is_red_turn;
+    this.gameId = game.map.id;
+
+    this.socketService.connect(this.gameId!);
+
+    this.unitSubscrition = this.socketService.onMessage<UnitsEditedEvent>("units_edited")
+      .subscribe(respond => {
+        if (respond.blue_units && respond.blue_units.length > 0) {
+          this.blueUnitStore.edit(respond.blue_units);
+        }
+        if (respond.red_units && respond.red_units.length > 0) {
+          this.redUnitStore.edit(respond.red_units);
+        }
+      });
+
+    this.unitSubscrition = this.socketService.onMessage<TurnChangedEvent>("turn_changed")
+      .subscribe(respond => {
+        if (this.isRedTurn != respond.is_red_turn){
+          while (this._selectableFields.length > 0){
+            const field = this._selectableFields.pop();
+            field!.isSelectable = false;
+          }
+        }
+        this.isRedTurn = respond.is_red_turn;
+        this.showSelectableFields();
+      });
+  }
+
+  ngOnDestroy() {
+    this.unitSubscrition.unsubscribe();
+    this.socketService.disconnect();
   }
 }

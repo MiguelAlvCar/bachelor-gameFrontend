@@ -17,6 +17,15 @@
     0% 75%,
     50% 100%,
     100% 75%,
-    100% 25%,
+    100% 25%
   );
+}
+
+.field-selectable::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.3);
+  clip-path: inherit;
+  pointer-events: none;
 }

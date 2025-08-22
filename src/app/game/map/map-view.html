@@ -1,0 +1,8 @@
+<div class="hex-grid">
+  <div class="hex-row" [class.offset]="rowIndex % 2 !== 0"
+    *ngFor="let row of map?.fields; let rowIndex = index">
+    <app-field-view *ngFor="let field of row"
+      [field]="field" [isSelectable]="field.isSelectable">
+    </app-field-view>
+  </div>
+</div>

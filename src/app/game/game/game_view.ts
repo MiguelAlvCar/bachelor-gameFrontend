@@ -1,30 +1,47 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { GameService } from 'services/game.service';
-import { Observable } from 'rxjs';
+import { Observable, Subject } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
-import { filter, map, mergeMap } from 'rxjs/operators';
+import { filter, map, tap, mergeMap, takeUntil } from 'rxjs/operators';
 import {CommonModule} from '@angular/common';
-import { FieldView } from "../field/field-view";
 import { Game } from 'models/game/game';
+import { Map } from 'models/game/map';
+import { UnitDto } from 'dtos/game/unit/unit-dto';
+import { MapView } from 'app/game/map/map-view';
 
 @Component({
   selector: 'app-game-view',
-  imports: [CommonModule, FieldView],
+  imports: [CommonModule, MapView],
   templateUrl: './game-view.html',
   styleUrl: './game-view.scss'
 })
-export class GameView {
-  game$?: Observable<Game>;
+export class GameView implements OnInit, OnDestroy {
 
-  constructor(private mapService: GameService, private route: ActivatedRoute) { }
+  private destroy$ = new Subject<void>();
+
+  public game: Game;
+
+  constructor(private gameService: GameService, private route: ActivatedRoute) {
+    this.game = gameService.game
+  }
 
   ngOnInit() {
-    this.game$ = this.route.params
+
+    this.route.params
       .pipe(
         map(params => params['id']),
-        filter(id => id !== undefined),
-        mergeMap(id => this.mapService.game$
-          .pipe(
-            map(games => new Game(games.find(updatedGame => updatedGame.id == id)!)))));
+        tap(id => {
+          if (this.gameService.gameId !== Number(id)){
+            this.gameService.getGame(id);
+          }
+        }),
+        takeUntil(this.destroy$)
+      )
+      .subscribe();
+  }
+
+  ngOnDestroy() {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 }

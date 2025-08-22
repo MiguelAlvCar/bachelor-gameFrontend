@@ -1,4 +1,7 @@
-<div class="unit" [ngClass]="{'blue-unit' : !unit.isRed, 'red-unit' : unit.isRed}" >
+<div (mousedown)="onMouseDown($event)" class="unit"
+  [ngClass]="{'blue-unit' : !unit.isRed,
+    'red-unit' : unit.isRed,
+    'selected': isSelected}" >
   <div class="unit-text">I</div>
   <div class="life-bar">
     <div
@@ -7,3 +10,4 @@
     ></div>
   </div>
 </div>
+

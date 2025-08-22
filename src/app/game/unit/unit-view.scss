@@ -8,14 +8,30 @@
   left: 50%;
   transform: translate(-50%, -50%);
   box-shadow: inset 0 0 5px #000;
+  transition: background-color 0.2s ease;
+}
+
+.selected{
+  box-shadow: inset 0 0 5px #000,
+    0 0 10px 3px rgba(255, 255, 255, 0.8);
 }
 
 .blue-unit {
-  background-color: rgb(96, 96, 255);
+  background-color: rgb(95, 111, 255);
 }
 
 .red-unit{
-  background-color: rgb(255, 60, 60);
+  background-color: rgb(218, 66, 55);
+}
+
+.blue-unit:hover {
+  background-color: rgb(133, 145, 252);
+  cursor: pointer;
+}
+
+.red-unit:hover {
+  background-color: rgb(211, 110, 103);
+  cursor: pointer;
 }
 
 .unit-text {

@@ -1,6 +1,0 @@
-<input [(ngModel)]="message" placeholder="Nachricht" />
-<button (click)="send()">Senden</button>
-<ul>
-  <li *ngFor="let m of messages">{{ m.user }}: {{ m.text }}</li>
-</ul>
-<router-outlet></router-outlet>

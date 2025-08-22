@@ -1,5 +1,9 @@
 <div class="hex">
-  <div class="hex-inner">
-    <app-unit-view [unit]="field.unit" *ngIf="field.unit"></app-unit-view>
+  <div class="hex-inner"
+    [ngClass]="{'field-selectable' : isSelectable}">
+    <app-unit-view *ngIf="field.unit"
+      [unit]="field.unit"
+      [isSelected]="field.unit.isSelected"
+    ></app-unit-view>
   </div>
 </div>

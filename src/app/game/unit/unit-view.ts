@@ -1,7 +1,8 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import {CommonModule} from '@angular/common';
 
 import { Unit } from 'models/game/unit';
+import { GameService } from 'services/game.service';
 
 @Component({
   selector: 'app-unit-view',
@@ -11,4 +12,13 @@ import { Unit } from 'models/game/unit';
 })
 export class UnitView {
   @Input() unit!: Unit;
+  @Input() isSelected = false;
+
+  constructor(private gameService: GameService){ }
+
+  onMouseDown(event: MouseEvent): void {
+    if (event.button === 0) {
+      this.gameService.selectUnit(this.unit);
+    }
+  }
 }

@@ -1,7 +1,1 @@
-<div class="hex-grid">
-  <div class="hex-row" [class.offset]="rowIndex % 2 !== 0"
-    *ngFor="let row of (game$ | async)?.map!.fields; let rowIndex = index">
-    <app-field-view [field]="field" *ngFor="let field of row">
-    </app-field-view>
-  </div>
-</div>
+<app-map-view *ngIf="game.map" [map]="game.map"></app-map-view>
