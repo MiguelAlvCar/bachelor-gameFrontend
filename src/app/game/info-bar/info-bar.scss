@@ -1,0 +1,43 @@
+@use 'variables' as *;
+@import 'mixins';
+
+.info-bar {
+  @include brown-box;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  padding: 10px;
+  width: 85%;
+  height: 130px;
+}
+
+.blue-turn {
+  background-color: $blue-primary;
+}
+
+.red-turn{
+  background-color: $red-primary;
+}
+
+.blue-turn:hover:not(:disabled) {
+  background-color: $blue-secundary;
+  cursor: pointer;
+}
+
+.red-turn:hover:not(:disabled) {
+  background-color: $red-secundary;
+  cursor: pointer;
+}
+
+.turn-button{
+  border-radius: 15px;
+  padding: 15px;
+  padding-left: 25px;
+  padding-right: 25px;
+  font-size: 25px;
+  font-weight: bold;
+  text-align: center;
+  font-family: "Times New Roman", Times, serif;
+}

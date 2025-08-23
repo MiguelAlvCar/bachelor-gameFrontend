@@ -1,3 +1,5 @@
+@use 'variables' as *;
+
 .unit {
   width: 55px;
   height: 55px;
@@ -17,39 +19,40 @@
 }
 
 .blue-unit {
-  background-color: rgb(95, 111, 255);
+  background-color: $blue-primary;
 }
 
 .red-unit{
-  background-color: rgb(218, 66, 55);
+  background-color: $red-primary;
 }
 
 .blue-unit:hover {
-  background-color: rgb(133, 145, 252);
+  background-color: $blue-secundary;
   cursor: pointer;
 }
 
 .red-unit:hover {
-  background-color: rgb(211, 110, 103);
+  background-color: $red-secundary;
   cursor: pointer;
 }
 
 .unit-text {
   position: relative;
-  top: 50%;
+  top: 51%;
   left: 50%;
   transform: translate(-50%, -50%);
   font-size: 35px;
   font-weight: bold;
   text-align: center;
+  font-family: "Times New Roman", Times, serif;
 }
 
 .life-bar {
   position: absolute;
-  width: 7px;
-  height: 37px;
+  width: 11px;
+  height: 41px;
   background-color: black;
-  border: 2px solid rgb(226, 166, 0);
+  border: 2px solid $gold;
   border-radius: 20px;
   left: 85%;
   top: 13%;

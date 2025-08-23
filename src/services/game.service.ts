@@ -13,7 +13,7 @@ import { Position } from 'models/share/position';
 import { Field } from 'models/game/field';
 import { SocketIoService } from 'api/socket-io-client';
 import { UnitsEditedEvent } from 'dtos/events/units-edited-event';
-import { MoveComand } from 'dtos/message/move-command';
+import { MoveCommand } from 'dtos/message/move-command';
 import { TurnChangedEvent } from 'dtos/events/turn-change-event';
 import { UnitDto } from 'dtos/game/unit/unit-dto';
 
@@ -43,21 +43,6 @@ export class GameService {
     });
   }
 
-  private updateUnits(units: UnitDto[], unitPositions: Map<Id, Position>, isRed: boolean) {
-    for (const unit of units) {
-      const oldPosition = unitPositions.get(unit.id!)!;
-      const oldUnit = this.game.map!.fields[oldPosition[0]][oldPosition[1]].unit!;
-      const newUnit = new Unit(unit, isRed);
-      if (oldUnit.isSelected && this.selectedUnit == oldUnit) {
-        newUnit.isSelected = oldUnit.isSelected;
-        this.selectedUnit = newUnit;
-      }
-      this.game.map!.fields[oldPosition[0]][oldPosition[1]].unit = undefined;
-      this.game.map!.fields[unit.position[0]][unit.position[1]].unit = newUnit;
-      unitPositions.set(unit.id!, unit.position);
-    }
-  }
-
   createGame(): Observable<Id> {
     return this.http.get<GameDto>(`${BASE_URL}game`)
       .pipe(
@@ -80,17 +65,6 @@ export class GameService {
       .subscribe();
   }
 
-  private unselect(){
-    while (this._selectableFields.length > 0){
-      const field = this._selectableFields.pop();
-      field!.isSelectable = false;
-    }
-    if (this.selectedUnit){
-      this.selectedUnit.isSelected = false;
-      this.selectedUnit = undefined;
-    }
-  }
-
   selectUnit(unit: Unit) {
     if (this.selectedUnit == unit){
       this.unselect();
@@ -100,6 +74,42 @@ export class GameService {
     this.selectedUnit = unit;
     this.selectedUnit.isSelected = true;
     this.showSelectableFields();
+  }
+
+  move(position: Position){
+    if (this.selectedUnit){
+      this.socketService.sendMessage<MoveCommand>("move_command", {unit_index: this.selectedUnit.id , position: position});
+    }
+  }
+
+  nextTurn(){
+    this.socketService.sendMessage("next_turn_command");
+  }
+
+  private updateUnits(units: UnitDto[], unitPositions: Map<Id, Position>, isRed: boolean) {
+    for (const unit of units) {
+      const oldPosition = unitPositions.get(unit.id!)!;
+      const oldUnit = this.game.map!.fields[oldPosition[0]][oldPosition[1]].unit!;
+      const newUnit = new Unit(unit, isRed);
+      if (oldUnit.isSelected && this.selectedUnit == oldUnit) {
+        newUnit.isSelected = oldUnit.isSelected;
+        this.selectedUnit = newUnit;
+      }
+      this.game.map!.fields[oldPosition[0]][oldPosition[1]].unit = undefined;
+      this.game.map!.fields[unit.position[0]][unit.position[1]].unit = newUnit;
+      unitPositions.set(unit.id!, unit.position);
+    }
+  }
+
+  private unselect(){
+    while (this._selectableFields.length > 0){
+      const field = this._selectableFields.pop();
+      field!.isSelectable = false;
+    }
+    if (this.selectedUnit){
+      this.selectedUnit.isSelected = false;
+      this.selectedUnit = undefined;
+    }
   }
 
   private showSelectableFields() {
@@ -127,12 +137,6 @@ export class GameService {
           })
         )
         .subscribe();
-    }
-  }
-
-  move(position: Position){
-    if (this.selectedUnit){
-      this.socketService.sendMessage<MoveComand>("move_command", {unit_index: this.selectedUnit.id , position: position});
     }
   }
 

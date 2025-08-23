@@ -1,0 +1,14 @@
+<div class="info-bar">
+  <div class="row m-0 h-100">
+    <div class="col-lg-10"></div>
+    <div class="col-lg-2 d-flex align-items-center justify-content-center ">
+
+      <button (click)="onTurnButtonClicked()"
+        [disabled]="isTurnButtonActive" class="turn-button "
+        [ngClass]="{'blue-turn' : !isRedTurn,
+          'red-turn' : isRedTurn}" >
+          Next turn
+      </button>
+    </div>
+  </div>
+</div>

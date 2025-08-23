@@ -1,17 +1,16 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { GameService } from 'services/game.service';
-import { Observable, Subject } from 'rxjs';
+import { Subject } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
-import { filter, map, tap, mergeMap, takeUntil } from 'rxjs/operators';
+import { map, tap, takeUntil } from 'rxjs/operators';
 import {CommonModule} from '@angular/common';
 import { Game } from 'models/game/game';
-import { Map } from 'models/game/map';
-import { UnitDto } from 'dtos/game/unit/unit-dto';
 import { MapView } from 'app/game/map/map-view';
+import { InfoBar } from 'app/game/info-bar/info-bar';
 
 @Component({
   selector: 'app-game-view',
-  imports: [CommonModule, MapView],
+  imports: [CommonModule, MapView, InfoBar],
   templateUrl: './game-view.html',
   styleUrl: './game-view.scss'
 })
@@ -21,12 +20,11 @@ export class GameView implements OnInit, OnDestroy {
 
   public game: Game;
 
-  constructor(private gameService: GameService, private route: ActivatedRoute) {
+  constructor(public gameService: GameService, private route: ActivatedRoute) {
     this.game = gameService.game
   }
 
   ngOnInit() {
-
     this.route.params
       .pipe(
         map(params => params['id']),

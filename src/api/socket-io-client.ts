@@ -26,8 +26,14 @@ export class SocketIoService {
     this.socket!.disconnect();
   }
 
-  sendMessage<T>(event: string, data: T) {
-    this.socket!.emit(event, data);
+  sendMessage<T>(event: string, data: T): void;
+  sendMessage(event: string): void;
+  sendMessage<T>(event: string, data?: T): void{
+    if (data !== undefined) {
+      this.socket!.emit(event, data);
+    } else {
+      this.socket!.emit(event);
+    }
   }
 
   onMessage<T>(event: string): Observable<T> {

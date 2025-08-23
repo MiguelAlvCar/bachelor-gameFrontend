@@ -1,0 +1,8 @@
+@use 'variables' as *;
+
+@mixin brown-box {
+  background: $brown;
+  border: 3px solid $gold;
+  border-radius: 12px;
+  padding: 10px;
+}

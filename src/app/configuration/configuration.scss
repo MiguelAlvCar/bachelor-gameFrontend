@@ -1,0 +1,6 @@
+@import 'mixins';
+
+.configuration {
+  @include brown-box;
+  max-width: 900px;
+}

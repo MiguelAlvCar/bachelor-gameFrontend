@@ -1,1 +1,6 @@
-<app-map-view *ngIf="game.map" [map]="game.map"></app-map-view>
+@if (game.map) {
+  <app-map-view [map]="game.map"></app-map-view>
+}
+<app-info-bar [isRedTurn]="gameService.isRedTurn!"
+  [isTurnButtonActive]="gameService.isRedTurn != gameService.isRedPlayer">
+</app-info-bar>
