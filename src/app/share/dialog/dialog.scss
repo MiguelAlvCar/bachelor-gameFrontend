@@ -1,0 +1,9 @@
+@use 'variables' as *;
+
+.blue-background {
+  background-color: $blue-primary;
+}
+
+.red-background {
+  background-color: $red-primary;
+}

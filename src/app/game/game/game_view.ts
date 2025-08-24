@@ -1,27 +1,42 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
-import { GameService } from 'services/game.service';
-import { Subject } from 'rxjs';
+import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
+import { Subject, Subscription } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
 import { map, tap, takeUntil } from 'rxjs/operators';
 import {CommonModule} from '@angular/common';
+import {Router} from '@angular/router';
+
+import { GameService } from 'services/game.service';
 import { Game } from 'models/game/game';
 import { MapView } from 'app/game/map/map-view';
 import { InfoBar } from 'app/game/info-bar/info-bar';
+import { Dialog } from 'app/share/dialog/dialog';
 
 @Component({
   selector: 'app-game-view',
-  imports: [CommonModule, MapView, InfoBar],
+  imports: [CommonModule, MapView, InfoBar, Dialog],
   templateUrl: './game-view.html',
   styleUrl: './game-view.scss'
 })
 export class GameView implements OnInit, OnDestroy {
+  @ViewChild(Dialog) infoComponent!: Dialog;
 
   private destroy$ = new Subject<void>();
 
   public game: Game;
 
-  constructor(public gameService: GameService, private route: ActivatedRoute) {
+  constructor(public gameService: GameService, private route: ActivatedRoute, private router: Router) {
     this.game = gameService.game
+
+    this.gameService.hasWon$
+      .pipe(
+        tap(r =>{
+          this.gameService.dispose();
+          this.infoComponent.has_red_color = r.is_red_winner;
+          this.infoComponent.show(`${r.is_red_winner ? 'Red' : 'Blue'} player won!`)
+        }),
+        takeUntil(this.destroy$)
+      )
+      .subscribe();
   }
 
   ngOnInit() {
@@ -36,6 +51,10 @@ export class GameView implements OnInit, OnDestroy {
         takeUntil(this.destroy$)
       )
       .subscribe();
+  }
+
+  returnToMain = () => {
+    this.router.navigate(['../../'], { relativeTo: this.route });
   }
 
   ngOnDestroy() {

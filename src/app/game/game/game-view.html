@@ -1,3 +1,7 @@
+<app-dialog [header]="'Game finished!'"
+  [onClose]="returnToMain">
+</app-dialog>
+
 @if (game.map) {
   <app-map-view [map]="game.map"></app-map-view>
 }

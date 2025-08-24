@@ -1,0 +1,18 @@
+<div class="modal fade" data-bs-backdrop="static" id="infoModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-3 shadow">
+      <div class="modal-header text-white"
+        [ngClass]="{'blue-background text-white' : has_red_color === false,
+          'red-background text-white' : has_red_color}">
+        <h5 class="modal-title">{{header}}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        {{ message }}
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+      </div>
+    </div>
+  </div>
+</div>

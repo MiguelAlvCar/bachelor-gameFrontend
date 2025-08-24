@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable, Subscription } from 'rxjs';
+import { Observable, Subscription, Subject } from 'rxjs';
 import { GameDto } from 'dtos/game/game-dto';
 import { HttpClient } from '@angular/common/http';
 import { tap, map, catchError } from 'rxjs/operators';
@@ -15,6 +15,7 @@ import { SocketIoService } from 'api/socket-io-client';
 import { UnitsEditedEvent } from 'dtos/events/units-edited-event';
 import { MoveCommand } from 'dtos/message/move-command';
 import { TurnChangedEvent } from 'dtos/events/turn-change-event';
+import { WonEvent } from 'dtos/events/won-event';
 import { UnitDto } from 'dtos/game/unit/unit-dto';
 
 @Injectable({ providedIn: 'root' })
@@ -22,13 +23,13 @@ export class GameService {
   _blueUnitPositions = new Map<Id, Position>();
   _redUnitPositions = new Map<Id, Position>();
   private _selectableFields: Field[] = [];
-  private unitSubscrition!: Subscription;
 
   gameId?: Id;
   game = new Game();
   selectedUnit?: Unit;
   isRedTurn: boolean = false;
   isRedPlayer?: boolean;
+  hasWon$ = new Subject<WonEvent>();
 
   constructor(private http: HttpClient,
     private redUnitStore: RedUnitStore,
@@ -155,7 +156,7 @@ export class GameService {
 
     this.socketService.connect(this.gameId!);
 
-    this.unitSubscrition = this.socketService.onMessage<UnitsEditedEvent>("units_edited")
+    this.socketService.onMessage<UnitsEditedEvent>("units_edited")
       .subscribe(respond => {
         if (respond.blue_units && respond.blue_units.length > 0) {
           this.blueUnitStore.edit(respond.blue_units);
@@ -165,7 +166,7 @@ export class GameService {
         }
       });
 
-    this.unitSubscrition = this.socketService.onMessage<TurnChangedEvent>("turn_changed")
+    this.socketService.onMessage<TurnChangedEvent>("turn_changed")
       .subscribe(respond => {
         if (this.isRedTurn != respond.is_red_turn){
           while (this._selectableFields.length > 0){
@@ -176,10 +177,14 @@ export class GameService {
         this.isRedTurn = respond.is_red_turn;
         this.showSelectableFields();
       });
+
+    this.socketService.onMessage<WonEvent>("won")
+      .subscribe(respond =>{
+        this.hasWon$.next(respond);
+      });
   }
 
-  ngOnDestroy() {
-    this.unitSubscrition.unsubscribe();
+  dispose() {
     this.socketService.disconnect();
   }
 }
