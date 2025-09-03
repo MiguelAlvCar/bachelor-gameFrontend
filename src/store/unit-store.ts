@@ -1,7 +1,6 @@
 import { Subject } from 'rxjs';
 import { Id } from 'models/share/idenfifiable';
 import { UnitDto } from 'dtos/game/unit/unit-dto';
-import { Position } from 'models/share/position';
 
 export class UnitStore {
   units_ = new Map<Id, UnitDto>();

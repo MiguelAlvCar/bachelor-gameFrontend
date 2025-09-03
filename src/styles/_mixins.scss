@@ -5,4 +5,8 @@
   border: 3px solid $gold;
   border-radius: 12px;
   padding: 10px;
+
+  label {
+    color: white; // sets text color to white
+  }
 }

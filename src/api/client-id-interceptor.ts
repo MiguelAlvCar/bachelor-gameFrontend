@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpInterceptor, HttpRequest, HttpHandler } from '@angular/common/http';
-import { ClientIdService } from 'services/client-id-service';
+import { ClientIdService } from 'services/client-id.service';
 
 @Injectable()
 export class ClientIdInterceptor implements HttpInterceptor {

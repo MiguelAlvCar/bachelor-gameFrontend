@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { io, Socket } from 'socket.io-client';
 import { Observable } from 'rxjs';
 
-import { ClientIdService } from 'services/client-id-service';
+import { ClientIdService } from 'services/client-id.service';
 import {BASE_URL} from 'services/base_url';
 import { Id } from 'models/share/idenfifiable';
 

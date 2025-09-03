@@ -17,6 +17,7 @@ import { MoveCommand } from 'dtos/message/move-command';
 import { TurnChangedEvent } from 'dtos/events/turn-change-event';
 import { WonEvent } from 'dtos/events/won-event';
 import { UnitDto } from 'dtos/game/unit/unit-dto';
+import { ConfigurationDto } from 'dtos/configuration/configuration_dto';
 
 @Injectable({ providedIn: 'root' })
 export class GameService {
@@ -44,8 +45,8 @@ export class GameService {
     });
   }
 
-  createGame(): Observable<Id> {
-    return this.http.get<GameDto>(`${BASE_URL}game`)
+  createGame(configuration: ConfigurationDto): Observable<Id> {
+    return this.http.post<GameDto>(`${BASE_URL}game`, configuration)
       .pipe(
         tap(newGame => this.initializeGame(newGame)),
         map(newGame => newGame.map.id!),

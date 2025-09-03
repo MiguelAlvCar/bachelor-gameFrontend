@@ -1,17 +1,27 @@
 <div class="container my-5 black-background">
   <div class="mx-auto configuration">
     <form (submit)="createGame(form.value)" #form="ngForm" >
-      <!-- <div class="form-group" >
-          <label for="title">Titel</label>
-          <input type="text" id="title" class="form-control"
-                  [(ngModel)]="task.title"
-                  name="title"
-                  required minlength="5" maxlength="100"/>
-      </div> -->
-      <button type="submit"
-              [disabled]="!form.valid">
-          Create game
-      </button>
+      <div class="form-group row">
+        <label class="col-sm-4 col-form-label" for="dropdown">Choose an adversary:</label>
+        <div class="col-sm-8">
+          <select class="form-select"
+            id="dropdown" [(ngModel)]="configuration.ai_type_id" name="ai_type_id">
+            <option [ngValue]="null">-- Select --</option>
+            @for (aiType of aiTypes; track aiType.id) {
+              <option [ngValue]="aiType.id">
+                {{ aiType.name }}
+              </option>
+            }
+          </select>
+        </div>
+      </div>
+      <div class="d-flex justify-content-end mt-3">
+        <button class="btn btn-primary" type="submit"
+                [disabled]="!form.valid">
+            Create game
+        </button>
+      </div>
+
     </form>
   </div>
 </div>
