@@ -31,6 +31,9 @@ export class GameService {
   isRedTurn: boolean = false;
   isRedPlayer?: boolean;
   hasWon$ = new Subject<WonEvent>();
+  turn_number: number = 0;
+  has_ai: boolean = false;
+  game_value: number | null = null;
 
   constructor(private http: HttpClient,
     private redUnitStore: RedUnitStore,
@@ -143,6 +146,8 @@ export class GameService {
   }
 
   private initializeGame(game: GameDto) {
+    this.turn_number = 0;
+    this.game_value = 0;
     this.game.mapGame(game);
 
     game.blue_units.map(u => this._blueUnitPositions.set(u.id!,[u.position[0], u.position[1]]));
@@ -154,6 +159,7 @@ export class GameService {
     this.isRedPlayer = game.is_red_player;
     this.isRedTurn = game.is_red_turn;
     this.gameId = game.map.id;
+    this.has_ai = game.has_ai;
 
     this.socketService.connect(this.gameId!);
 
@@ -176,6 +182,8 @@ export class GameService {
           }
         }
         this.isRedTurn = respond.is_red_turn;
+        this.turn_number = respond.turn_number;
+        this.game_value = respond.game_value;
         this.showSelectableFields();
       });
 

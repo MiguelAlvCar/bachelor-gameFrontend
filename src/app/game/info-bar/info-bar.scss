@@ -1,6 +1,10 @@
 @use 'variables' as *;
 @import 'mixins';
 
+:host {
+  color: white;
+}
+
 .info-bar {
   @include brown-box;
   position: fixed;

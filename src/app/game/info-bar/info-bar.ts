@@ -13,7 +13,7 @@ export class InfoBar {
   @Input() isRedTurn!: boolean;
   @Input() isTurnButtonActive!: boolean;
 
-  constructor(private gameService: GameService){ }
+  constructor(public gameService: GameService){ }
 
   onTurnButtonClicked(): void{
     this.gameService.nextTurn();

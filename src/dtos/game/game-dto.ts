@@ -7,4 +7,5 @@ export interface GameDto {
   blue_units: UnitDto[];
   is_red_turn: boolean;
   is_red_player: boolean;
+  has_ai: boolean
 }

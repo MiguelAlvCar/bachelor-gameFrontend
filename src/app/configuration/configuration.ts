@@ -16,7 +16,7 @@ import { AiTypeDto } from 'dtos/configuration/ai_type';
 })
 export class Configuration {
 
-  configuration: ConfigurationDto = { ai_type_id: null}
+  configuration: ConfigurationDto = { }
   aiTypes: AiTypeDto[] = []
 
   constructor(private router: Router,

@@ -5,10 +5,10 @@
         <label class="col-sm-4 col-form-label" for="dropdown">Choose an adversary:</label>
         <div class="col-sm-8">
           <select class="form-select"
-            id="dropdown" [(ngModel)]="configuration.ai_type_id" name="ai_type_id">
+            id="dropdown" [(ngModel)]="configuration.model_name" name="ai_type_id">
             <option [ngValue]="null">-- Select --</option>
             @for (aiType of aiTypes; track aiType.id) {
-              <option [ngValue]="aiType.id">
+              <option [ngValue]="aiType.name">
                 {{ aiType.name }}
               </option>
             }
