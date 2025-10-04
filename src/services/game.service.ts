@@ -16,6 +16,7 @@ import { UnitsEditedEvent } from 'dtos/events/units-edited-event';
 import { MoveCommand } from 'dtos/message/move-command';
 import { TurnChangedEvent } from 'dtos/events/turn-change-event';
 import { WonEvent } from 'dtos/events/won-event';
+import { TieEvent } from 'dtos/events/tie-event';
 import { UnitDto } from 'dtos/game/unit/unit-dto';
 import { ConfigurationDto } from 'dtos/configuration/configuration_dto';
 
@@ -31,6 +32,7 @@ export class GameService {
   isRedTurn: boolean = false;
   isRedPlayer?: boolean;
   hasWon$ = new Subject<WonEvent>();
+  isTide$ = new Subject<TieEvent>();
   turn_number: number = 0;
   has_ai: boolean = false;
   game_value: number | null = null;
@@ -190,6 +192,11 @@ export class GameService {
     this.socketService.onMessage<WonEvent>("won")
       .subscribe(respond =>{
         this.hasWon$.next(respond);
+      });
+
+    this.socketService.onMessage<TieEvent>("tie")
+      .subscribe(respond =>{
+        this.isTide$.next(respond);
       });
   }
 

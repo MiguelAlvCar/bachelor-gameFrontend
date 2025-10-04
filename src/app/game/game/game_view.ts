@@ -37,6 +37,17 @@ export class GameView implements OnInit, OnDestroy {
         takeUntil(this.destroy$)
       )
       .subscribe();
+
+    this.gameService.isTide$
+      .pipe(
+        tap(r =>{
+          this.gameService.dispose();
+          this.infoComponent.has_red_color = this.gameService.isRedPlayer;
+          this.infoComponent.show(`Turn number ${r.turn_number} reached. The game is tie`)
+        }),
+        takeUntil(this.destroy$)
+      )
+      .subscribe();
   }
 
   ngOnInit() {
