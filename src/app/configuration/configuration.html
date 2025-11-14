@@ -1,20 +1,46 @@
 <div class="container my-5 black-background">
   <div class="mx-auto configuration">
-    <form (submit)="createGame(form.value)" #form="ngForm" >
-      <div class="form-group row">
-        <label class="col-sm-4 col-form-label" for="dropdown">Choose an adversary:</label>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+
+      <div class="form-group row m-2">
+        <label class="col-sm-4 col-form-label">Select a game:</label>
         <div class="col-sm-8">
           <select class="form-select"
-            id="dropdown" [(ngModel)]="configuration.model_name" name="ai_type_id">
-            <option [ngValue]="null">-- Select --</option>
-            @for (aiType of aiTypes; track aiType.id) {
-              <option [ngValue]="aiType.name">
-                {{ aiType.name }}
-              </option>
+            formControlName="selected_game" (change)="onGameChange($any($event.target).value)">
+            <option value="">-- Choose --</option>
+            @for (game of gameForms; track game.game_name) {
+              <option [value]="game.game_name">{{ game.game_name }}</option>
             }
           </select>
         </div>
       </div>
+
+      @if (selectedGame) {
+        <div [formGroup]="$any(form.get('fields'))" class="form-group row m-2">
+          @for (field of selectedGame.fields; track field.key) {
+              <label class="col-sm-4 col-form-label">{{ field.label }}</label>
+              <div class="col-sm-8">
+                @switch (field.type) {
+                  @case (FieldType.STRING) {
+                    <input type="text" [formControlName]="field.key" [required]="field.required" />
+                  }
+                  @case (FieldType.NUMBER) {
+                    <input type="number" [formControlName]="field.key" [required]="field.required" />
+                  }
+                  @case (FieldType.SELECT) {
+                    <select class="form-select" [formControlName]="field.key">
+                      <option value="">-- Choose --</option>
+                      @for (opt of field.options ?? []; track opt) {
+                        <option [value]="opt">{{ opt }}</option>
+                      }
+                    </select>
+                  }
+                }
+              </div>
+          }
+        </div>
+      }
+
       <div class="d-flex justify-content-end mt-3">
         <button class="btn btn-primary" type="submit"
                 [disabled]="!form.valid">

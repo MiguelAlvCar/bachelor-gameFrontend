@@ -1,3 +1,10 @@
 export enum FieldType {
-  Plain
+  PLAIN,
+  HILL,
+  FOREST,
+  FOREST_HILL,
+  WATER,
+  MOUNTAIN,
+  CITY,
+  HILL_CITY
 }

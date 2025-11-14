@@ -3,6 +3,7 @@ import {CommonModule} from '@angular/common';
 
 import { Unit } from 'models/game/unit';
 import { GameService } from 'services/game.service';
+import { UnitType } from 'dtos/game/unit/unit-type';
 
 @Component({
   selector: 'app-unit-view',
@@ -13,6 +14,7 @@ import { GameService } from 'services/game.service';
 export class UnitView {
   @Input() unit!: Unit;
   @Input() isSelected = false;
+  UnitType = UnitType;
 
   constructor(private gameService: GameService){ }
 

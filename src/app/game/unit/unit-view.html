@@ -2,7 +2,17 @@
   [ngClass]="{'blue-unit' : !unit.isRed,
     'red-unit' : unit.isRed,
     'selected': isSelected}" >
-  <div class="unit-text">I</div>
+  @switch (unit.type) {
+      @case (UnitType.Infantry) {
+        <div class="unit-text">I</div>
+      }
+      @case (UnitType.Tank) {
+        <div class="unit-text">T</div>
+      }
+      @case (UnitType.Antitank) {
+        <div class="unit-text small-letters">AT</div>
+      }
+    }
   <div class="life-bar">
     <div
       class="life-bar-fill"

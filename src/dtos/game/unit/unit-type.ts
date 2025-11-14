@@ -1,3 +1,5 @@
 export enum UnitType {
-  Infantry
+  Infantry,
+  Tank,
+  Antitank
 }
