@@ -27,23 +27,15 @@ export class GameView implements OnInit, OnDestroy {
   constructor(public gameService: GameService, private route: ActivatedRoute, private router: Router) {
     this.game = gameService.game
 
-    this.gameService.hasWon$
+    this.gameService.isFinished$
       .pipe(
         tap(r =>{
           this.gameService.dispose();
-          this.infoComponent.has_red_color = r.is_red_winner;
-          this.infoComponent.show(`${r.is_red_winner ? 'Red' : 'Blue'} player won!`)
-        }),
-        takeUntil(this.destroy$)
-      )
-      .subscribe();
-
-    this.gameService.isTide$
-      .pipe(
-        tap(r =>{
-          this.gameService.dispose();
-          this.infoComponent.has_red_color = this.gameService.isRedPlayer;
-          this.infoComponent.show(`Turn number ${r.turn_number} reached. The game is tie`)
+          this.infoComponent.has_red_color = r.result >= 0.5;
+          if (r.result == 0.5)
+            this.infoComponent.show(`Tie!`)
+          else
+            this.infoComponent.show(`${r.result >= 0.5 ? 'Red' : 'Blue'} player won! Result: ${r.result}`)
         }),
         takeUntil(this.destroy$)
       )

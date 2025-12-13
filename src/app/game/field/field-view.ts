@@ -14,6 +14,7 @@ import { GameService } from 'services/game.service';
 export class FieldView {
   @Input() field!: Field;
   @Input() isSelectable = false;
+  @Input() isRedOccupied?: boolean = undefined;
 
   constructor(private gameService: GameService){ }
 

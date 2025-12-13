@@ -19,5 +19,21 @@
       [ngStyle]="{ height: unit.life * 100 + '%' }"
     ></div>
   </div>
+  <div class="organisation-bar">
+    <div
+      class="organisation-bar-fill"
+      [ngStyle]="{ height: unit.organisation * 100 + '%' }"
+    ></div>
+  </div>
+  <div class="organisation-indicator" [ngClass]="{
+    'full' : OrganisationLevel == Tertiary.GREEN,
+    'half' : OrganisationLevel == Tertiary.YELLOW,
+    'empty': OrganisationLevel == Tertiary.RED}">
+  </div>
+  <div class="movement-indicator" [ngClass]="{
+    'full' : unit.restMovement == Tertiary.GREEN,
+    'half' : unit.restMovement == Tertiary.YELLOW,
+    'empty': unit.restMovement == Tertiary.RED}">
+  </div>
 </div>
 

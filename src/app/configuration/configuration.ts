@@ -55,7 +55,6 @@ export class Configuration implements OnInit {
   }
 
   submit() {
-    console.log(this.form.value);
     this.gameService.createGame(this.form.value).subscribe(gameId => {
       const relativeUrl = `game/${gameId}`;
       this.router.navigate([relativeUrl]);

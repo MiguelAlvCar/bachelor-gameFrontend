@@ -3,6 +3,8 @@ import { Identifiable } from 'models/share/idenfifiable';
 
 export interface UnitDto extends Identifiable {
   life: number;
+  organisation: number;
   type: UnitType;
   position: [number, number];
+  movement: number;
 }

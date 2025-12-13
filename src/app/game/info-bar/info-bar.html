@@ -1,28 +1,95 @@
 <div class="info-bar">
   <div class="row m-0 h-100">
-    <div class="col-lg-10">
-      <div class="row m-0">
-        <div class="col-lg-3">
-        </div>
-        <div class="col-lg-3">
-        </div>
-        <div class="col-lg-3">
-        </div>
-        <div class="col-lg-3">
-          Game value: {{gameService.game_value}}
-        </div>
+    <div class="col-sm-2 d-flex flex-column h-100 px-0">
+      <div class="unit-name mb-2 mt-1">
+        {{ getSelectedUnitTypeName }}
+      </div>
+
+      <div class="overflow-auto flex-grow-1 d-flex justify-content-center">
+        <table>
+          <thead class="table-dark">
+            <tr>
+              <th class="no-bold" colspan="2">Attack</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (attack of getAttackModifiers; track attack[0]){
+              <tr>
+                <td>{{ attack[0] }}</td>
+                <td>{{ attack[1] }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+    <div class="col-sm-2 d-flex flex-column justify-content-center align-items-center text-center">
+      Movement: {{gameService.selectedUnit?.movement}}/{{ getTotalMovement }}<br>
+      Life: {{gameService.selectedUnit?.life | number:'1.2-2'}}<br>
+      Organis.: {{gameService.selectedUnit?.organisation | number:'1.2-2'}}<br>
+      Strengh: {{ getStrengh }}<br>
+      Org. vuln.: {{ getOrganisationVulneravility }}<br>
+    </div>
+    <div class="col-sm-2 d-flex flex-column h-100 px-0">
+      <div class="overflow-auto flex-grow-1 d-flex justify-content-center">
+        <table>
+          <thead class="table-dark">
+            <tr>
+              <th class="no-bold" colspan="2">Defend terrain</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (attack of getDefendTerrainModifiers; track attack[0]){
+              <tr>
+                <td>{{ attack[0] }}</td>
+                <td>{{ attack[1] }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
       </div>
     </div>
-    <div class="col-lg-2 d-flex flex-column align-items-center justify-content-center">
+    <div class="col-sm-2 d-flex flex-column h-100 px-0">
+      <div class="overflow-auto flex-grow-1 d-flex justify-content-center">
+        <table>
+          <thead class="table-dark">
+            <tr>
+              <th class="no-bold" colspan="2">Attack terrain</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (attack of getAttackTerrainModifiers; track attack[0]){
+              <tr>
+                <td>{{ attack[0] }}</td>
+                <td>{{ attack[1] }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col-sm-2 px-1">
+      AI Probs
+    </div>
+    <div class="col-sm-2 d-flex flex-column align-items-center justify-content-center h-100 px-0">
       <div>
         Turn number: {{gameService.turn_number}}
       </div>
-      <button (click)="onTurnButtonClicked()"
-        [disabled]="isTurnButtonActive" class="turn-button "
-        [ngClass]="{'blue-turn' : !isRedTurn,
-          'red-turn' : isRedTurn}" >
-          Next turn
-      </button>
+      <div>
+        Remaining turns: {{gameService.remaining_turns}}
+      </div>
+      <div class="mb-2 mt-2">
+        <button (click)="onTurnButtonClicked()"
+          [disabled]="isTurnButtonActive" class="turn-button "
+          [ngClass]="{'blue-turn' : !isRedTurn,
+            'red-turn' : isRedTurn}" >
+            Next turn
+        </button>
+      </div>
+      <div>
+          Game value: {{gameService.game_value}}
+      </div>
     </div>
   </div>
 </div>

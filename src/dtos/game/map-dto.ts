@@ -1,6 +1,6 @@
-import { FieldDto } from 'dtos/game/field/field-dto';
+import { TerrainDto } from 'dtos/game/terrain/terrain_dto';
 import { Identifiable } from 'models/share/idenfifiable';
 
 export interface MapDto extends Identifiable{
-  fields: FieldDto[][];
+  fields: TerrainDto[][];
 }

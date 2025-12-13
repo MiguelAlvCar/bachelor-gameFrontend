@@ -22,6 +22,25 @@
   );
 }
 
+.occupied > .field {
+  transform: scale(0.92);
+}
+
+.red-occupied {
+  background-color: $red-primary;
+}
+
+.blue-occupied {
+  background-color: $blue-primary;
+}
+
+.field {
+  position: absolute;
+  inset: 0;
+  transform-origin: center;
+  clip-path: inherit;
+}
+
 .plain-field {
   background-color: $plain-green;
 }
